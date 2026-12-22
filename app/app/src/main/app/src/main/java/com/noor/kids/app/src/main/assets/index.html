@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#236b9b" />
+  <meta name="description" content="নূর শিশু ইসলামিক অ্যাপ — শিশুদের জন্য সহজ দোয়া, আদব, কুইজ ও জিকির শেখা।" />
+  <title>নূর — শিশুদের ইসলামিক শেখার অ্যাপ</title>
+  <style>
+    :root{--green:#236b9b;--green2:#38a6a0;--mint:#e8f6fb;--gold:#f3b94f;--ink:#18394d;--muted:#647f8e;--paper:#f4faff;--white:#fff;--line:#dcecf4;--shadow:0 12px 32px rgba(30,100,140,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    button{font:inherit;cursor:pointer;border:0} .app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--paper);position:relative;padding-bottom:92px}
+    .hero{background:linear-gradient(140deg,#236b9b,#38a6a0);color:white;padding:26px 22px 28px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+    .hero:after{content:"۞";position:absolute;right:-8px;top:-38px;font-size:180px;color:rgba(255,255,255,.07);line-height:1}
+    .topline{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.brandmark{height:38px;width:38px;border:1px solid rgba(255,255,255,.4);border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.12)}
+    .date{font-size:12px;color:rgba(255,255,255,.78)}.hello{margin-top:28px;position:relative;z-index:1}.hello small{color:#cce9dd}.hello h1{font-size:25px;margin:6px 0 5px;line-height:1.45}.hello p{margin:0;color:#d6eee4;font-size:13px}
+    .quote{margin:18px 18px 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);text-align:center}.quote .arabic{font-size:24px;line-height:1.9;color:var(--green);direction:rtl}.quote p{font-size:13px;color:var(--muted);margin:8px 0 0}.quote b{color:var(--green);font-size:12px}
+    main{padding:20px 18px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}.section-head h2{font-size:17px;margin:0}.subtle{font-size:11px;color:var(--muted)}
+    .quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick{background:white;border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:0 5px 18px rgba(22,77,60,.04)}.quick .ico{height:35px;width:35px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}.quick strong{display:block;font-size:20px;margin-top:10px}.quick span{font-size:12px;color:var(--muted)}
+    .panel{background:white;border:1px solid var(--line);border-radius:23px;padding:16px;margin-top:18px;box-shadow:0 5px 18px rgba(22,77,60,.04)}.panel h3{font-size:15px;margin:0 0 12px}.prayer-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.prayer-mini div{background:#f5faf7;border-radius:12px;padding:10px 3px;text-align:center;font-size:11px}.prayer-mini strong{display:block;font-size:17px;color:var(--green);margin-bottom:3px}.progress-wrap{height:7px;background:#edf4f0;border-radius:20px;overflow:hidden;margin-top:12px}.progress{height:100%;width:0;background:var(--green2);border-radius:20px;transition:width .25s}
+    .screen{display:none}.screen.active{display:block}.screen-title{font-size:22px;margin:4px 0 5px}.screen-desc{font-size:13px;color:var(--muted);margin:0 0 18px}
+    .counter-card{background:linear-gradient(150deg,#0d634b,#168568);color:white;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:var(--shadow)}.counter-label{font-size:13px;color:#d7eee5}.count{font-size:64px;line-height:1.2;font-weight:750;margin:12px 0}.target{font-size:12px;color:#d7eee5}.ring{width:210px;height:210px;border-radius:50%;border:8px solid rgba(255,255,255,.18);margin:15px auto;display:flex;align-items:center;justify-content:center;position:relative}.ring:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:8px solid var(--gold);border-left-color:transparent;transform:rotate(-40deg)}.ring button{width:154px;height:154px;border-radius:50%;background:#f4fbf7;color:var(--green);font-size:21px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15)}.ring button:active{transform:scale(.97)}.counter-actions{display:flex;gap:10px;justify-content:center;margin-top:16px}.softbtn{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.3);padding:10px 17px;border-radius:13px;font-size:13px}.darkbtn{background:white;color:var(--green);padding:10px 17px;border-radius:13px;font-size:13px;font-weight:700}.preset-row{display:flex;gap:8px;justify-content:center;margin:16px 0 0}.preset{border-radius:30px;padding:7px 14px;background:#f0f6f2;color:var(--muted);font-size:12px}.preset.selected{background:#dff1e8;color:var(--green);font-weight:700}
+    .dua-card{background:white;border:1px solid var(--line);border-radius:23px;padding:17px;margin-bottom:12px;box-shadow:0 5px 18px rgba(22,77,60,.04)}.dua-tag{font-size:11px;color:var(--green);font-weight:700;background:var(--mint);padding:5px 9px;border-radius:20px;display:inline-block}.dua-ar{font-size:23px;line-height:1.9;text-align:right;direction:rtl;margin:14px 0;color:#194f40}.dua-trans{font-size:12px;color:#658076;line-height:1.7}.dua-meaning{font-size:14px;line-height:1.8;margin:9px 0 6px}.source{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+    .prayer-list{display:grid;gap:9px}.prayer-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:white}.prayer-left{display:flex;align-items:center;gap:11px}.prayer-icon{height:34px;width:34px;border-radius:12px;background:var(--mint);display:grid;place-items:center}.prayer-name{font-weight:700;font-size:14px}.prayer-hint{font-size:11px;color:var(--muted)}.check{width:23px;height:23px;accent-color:var(--green)}.notice{font-size:11px;color:var(--muted);line-height:1.7;background:#fff8e9;padding:12px;border-radius:13px;margin-top:14px}
+    nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.navbtn{background:transparent;color:#82968e;display:grid;justify-items:center;gap:3px;font-size:10px;padding:4px}.navbtn .navico{font-size:20px;line-height:1.3}.navbtn.active{color:var(--green);font-weight:800}.empty{font-size:13px;color:var(--muted)}.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,15px);background:#173f33;color:white;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:9;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(min-width:600px){body{padding:20px 0}.app{border-radius:28px;overflow:hidden;min-height:calc(100vh - 40px);box-shadow:0 20px 70px rgba(0,0,0,.10)}nav{bottom:20px;border-radius:0 0 28px 28px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="topline"><div class="brand"><div class="brandmark">☾</div><span>নূর</span></div><div class="date" id="todayDate"></div></div>
+    <div class="hello"><small>আসসালামু আলাইকুম, ছোট্ট বন্ধু! 🌟</small><h1>খেলতে খেলতে<br>ইসলাম শিখি!</h1><p>প্রতিদিন একটু দোয়া, একটু ভালো কাজ, অনেক আনন্দ।</p></div>
+  </header>
+
+  <section class="screen active" id="homeScreen">
+    <div class="quote"><div class="arabic">رَبِّ زِدْنِي عِلْمًا</div><p>হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।</p><b>সূরা ত্ব-হা · ২০:১১৪</b></div>
+    <main>
+      <div class="section-head"><h2>আজ কী শিখবে? 🌈</h2><span class="subtle" id="progressText">শিখি ও ভালো থাকি</span></div>
+      <div class="quickgrid">
+        <div class="quick"><div class="ico">📿</div><strong id="homeCount">০</strong><span>আজকের জিকির</span></div>
+        <div class="quick"><div class="ico">⭐</div><strong id="homePrayers">০</strong><span>আজকের শেখা কুইজ</span></div>
+      </div>
+      <div class="panel"><h3>আজকের ছোট্ট ভালো কাজ 💚</h3><p style="font-size:14px;line-height:1.8;margin:0">মা-বাবাকে সাহায্য করো, সত্য কথা বলো, আর সবার সঙ্গে সুন্দর ব্যবহার করো। আল্লাহ ভালো কাজ ভালোবাসেন।</p></div>
+      <div class="panel"><div class="section-head"><h3>আজকের স্মরণ</h3><span class="subtle">কুরআন ২:২০১</span></div><div style="font-size:21px;line-height:1.9;text-align:right;direction:rtl;color:var(--green)">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p style="font-size:13px;line-height:1.8;color:var(--muted);margin-bottom:0">হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।</p></div>
+    </main>
+  </section>
+
+  <section class="screen" id="tasbihScreen"><main>
+    <h2 class="screen-title">জিকিরের মালা 📿</h2><p class="screen-desc">ধীরে ধীরে সুন্দর করে জিকির বলো। ভুল হলে সমস্যা নেই—আবার চেষ্টা করো!</p>
+    <div class="counter-card"><div class="counter-label" id="zikrLabel">সুবহানাল্লাহ</div><div class="count" id="count">০</div><div class="target" id="targetLabel">লক্ষ্য: ৩৩ বার</div><div class="ring"><button id="countBtn" aria-label="জিকির গণনা করুন">জিকির</button></div><div class="counter-actions"><button class="softbtn" id="minusBtn">− ১</button><button class="darkbtn" id="resetBtn">রিসেট</button></div></div>
+    <div class="preset-row"><button class="preset selected" data-target="33">৩৩ বার</button><button class="preset" data-target="99">৯৯ বার</button><button class="preset" data-target="100">১০০ বার</button></div>
+    <div class="panel"><h3>জিকির নির্বাচন</h3><div class="preset-row" style="margin-top:0;flex-wrap:wrap"><button class="preset zikr-choice selected" data-zikr="সুবহানাল্লাহ">সুবহানাল্লাহ</button><button class="preset zikr-choice" data-zikr="আলহামদুলিল্লাহ">আলহামদুলিল্লাহ</button><button class="preset zikr-choice" data-zikr="আল্লাহু আকবার">আল্লাহু আকবার</button></div></div>
+  </main></section>
+
+  <section class="screen" id="duaScreen"><main>
+    <h2 class="screen-title">ছোট্ট দোয়ার ঝুলি 🤲</h2><p class="screen-desc">দোয়ার অর্থ বুঝে শিখি, প্রতিদিন একটু একটু করে।</p>
+    <article class="dua-card"><span class="dua-tag">জ্ঞান বৃদ্ধির দোয়া</span><div class="dua-ar">رَبِّ زِدْنِي عِلْمًا</div><div class="dua-trans">উচ্চারণ: রব্বি যিদনী ইলমা।</div><p class="dua-meaning">অর্থ: হে আমার রব, আমার জ্ঞান বৃদ্ধি করে দিন।</p><div class="source">সূরা ত্ব-হা, আয়াত ১১৪</div></article>
+    <article class="dua-card"><span class="dua-tag">দুনিয়া ও আখিরাতের কল্যাণ</span><div class="dua-ar">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><div class="dua-trans">উচ্চারণ: রব্বানা আতিনা ফিদ্দুনইয়া হাসানাতাওঁ, ওয়া ফিল আখিরাতি হাসানাতাওঁ, ওয়া কিনা আযাবান নার।</div><p class="dua-meaning">অর্থ: হে আমাদের রব, আমাদের দুনিয়াতে কল্যাণ দিন এবং আখিরাতেও কল্যাণ দিন, আর আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।</p><div class="source">সূরা আল-বাকারা, আয়াত ২০১</div></article>
+    <article class="dua-card"><span class="dua-tag">ক্ষমা প্রার্থনার দোয়া</span><div class="dua-ar">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</div><div class="dua-trans">উচ্চারণ: রব্বানা যলামনা আনফুসানা, ওয়া ইল্লাম তাগফির লানা ওয়া তারহামনা, লানাকুনান্না মিনাল খাসিরিন।</div><p class="dua-meaning">অর্থ: হে আমাদের রব, আমরা নিজেদের প্রতি জুলুম করেছি। আপনি যদি আমাদের ক্ষমা না করেন ও দয়া না করেন, তবে আমরা অবশ্যই ক্ষতিগ্রস্তদের অন্তর্ভুক্ত হব।</p><div class="source">সূরা আল-আ'রাফ, আয়াত ২৩</div></article>
+  </main></section>
+
+  <section class="screen" id="learnScreen"><main>
+    <h2 class="screen-title">মজার ইসলাম শিক্ষা 🎨</h2>
+    <p class="screen-desc">ছোট্ট গল্প, সুন্দর আদব আর মজার প্রশ্ন—চলো শিখি!</p>
+    <article class="dua-card">
+      <span class="dua-tag">আজকের আদব</span>
+      <h3 style="margin:13px 0 5px">খাওয়ার আগে কী বলব?</h3>
+      <div class="dua-ar" style="text-align:center">بِسْمِ اللَّهِ</div>
+      <p class="dua-meaning">অর্থ: আল্লাহর নামে শুরু করছি। খাবার শুরু করার আগে “বিসমিল্লাহ” বলি। খাওয়ার পরে আল্লাহর শুকরিয়া আদায় করি।</p>
+    </article>
+    <article class="dua-card">
+      <span class="dua-tag">সুন্দর আচরণ</span>
+      <h3 style="margin:13px 0 5px">আমাদের ভালো অভ্যাস 🌻</h3>
+      <ul style="padding-left:22px;font-size:14px;line-height:2">
+        <li>সালাম দেওয়া ও সালামের উত্তর দেওয়া।</li>
+        <li>সত্য কথা বলা এবং কথা রাখার চেষ্টা করা।</li>
+        <li>বড়দের সম্মান, ছোটদের স্নেহ করা।</li>
+        <li>পরিষ্কার-পরিচ্ছন্ন থাকা।</li>
+        <li>কেউ কষ্ট পেলে তাকে সাহায্য করা।</li>
+      </ul>
+    </article>
+    <article class="dua-card" id="quizCard">
+      <span class="dua-tag">একটি মজার কুইজ ⭐</span>
+      <h3 id="quizQuestion" style="margin:13px 0 12px">খাবার শুরু করার আগে কী বলি?</h3>
+      <div id="quizOptions" style="display:grid;gap:9px"></div>
+      <p id="quizFeedback" aria-live="polite" style="font-size:13px;line-height:1.7;margin:12px 0 0;color:var(--green)">সঠিক উত্তর বেছে নাও!</p>
+      <button id="nextQuiz" class="darkbtn" style="margin-top:12px;background:#e8f6fb" type="button">পরের প্রশ্ন</button>
+    </article>
+    <div class="notice">মনে রেখো: শেখার সময় ভুল হওয়া স্বাভাবিক। ধৈর্য ধরে চেষ্টা করো এবং কোনো বিষয় বুঝতে অসুবিধা হলে মা-বাবা বা শিক্ষকের কাছে জিজ্ঞেস করো।</div>
+  </main></section>
+
+  <section class="screen" id="salahScreen"><main>
+    <h2 class="screen-title">আমার নামাজ 🌙</h2><p class="screen-desc">নামাজ শেখা ও মনে রাখার জন্য পরিবারের বড়দের সাহায্য নাও।</p>
+    <div class="section-head"><h2>আজকের পাঁচ ওয়াক্ত</h2><span class="subtle" id="salahCount">০ / ৫</span></div>
+    <div class="prayer-list" id="prayerList"></div>
+    <div class="notice">নোট: নামাজের সময় জানতে পরিবারের বড়দের বা এলাকার মসজিদের সময়সূচি অনুসরণ করো। এই তালিকাটি শুধু মনে রাখার সহায়তা—নামাজ শেখার জন্য বড়দের সাহায্য নাও।</div>
+  </main></section>
+
+  <nav aria-label="প্রধান মেনু">
+    <button class="navbtn active" data-screen="home"><span class="navico">⌂</span><span>হোম</span></button>
+    <button class="navbtn" data-screen="tasbih"><span class="navico">📿</span><span>জিকির</span></button>
+    <button class="navbtn" data-screen="dua"><span class="navico">🤲</span><span>দোয়া</span></button>
+    <button class="navbtn" data-screen="learn"><span class="navico">⭐</span><span>শিখি</span></button>
+    <button class="navbtn" data-screen="salah"><span class="navico">🕌</span><span>নামাজ</span></button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+(()=>{
+  const bn=n=>new Intl.NumberFormat('bn-BD').format(n);
+  const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const key='noor-islamic-v1';
+  const defaults=()=>({date:today(),count:0,target:33,zikr:'সুবহানাল্লাহ',quizScore:0,prayers:{ফজর:false,যোহর:false,আসর:false,মাগরিব:false,ইশা:false}});
+  let data;try{data=JSON.parse(localStorage.getItem(key))||defaults()}catch(e){data=defaults()}
+  if(data.date!==today())data={...defaults(),count:0};
+  if(typeof data.quizScore!=='number')data.quizScore=0;
+  const save=()=>localStorage.setItem(key,JSON.stringify(data));
+  const names=Object.keys(data.prayers);
+  const icons=['🌅','☀️','🌤️','🌇','🌙'];
+  const $=id=>document.getElementById(id);
+  $('todayDate').textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
+  function render(){
+    $('count').textContent=bn(data.count);
+    $('targetLabel').textContent=`লক্ষ্য: ${bn(data.target)} বার`;
+    $('zikrLabel').textContent=data.zikr;
+    $('homeCount').textContent=bn(data.count);
+    $('homePrayers').textContent=bn(data.quizScore);
+    const done=names.filter(n=>data.prayers[n]).length;
+    $('salahCount').textContent=`${bn(done)} / ৫`;
+    $('progressText').textContent=`${bn(done)} / ৫ ওয়াক্ত`;
+    $('prayerList').innerHTML=names.map((n,i)=>`<label class="prayer-item"><span class="prayer-left"><span class="prayer-icon">${icons[i]}</span><span><span class="prayer-name">${n}</span><br><span class="prayer-hint">${data.prayers[n]?'আদায় করা হয়েছে':'বড়দের সঙ্গে মিলিয়ে দেখো'}</span></span></span><input class="check" type="checkbox" data-prayer="${n}" ${data.prayers[n]?'checked':''} aria-label="${n} নামাজ আদায় হয়েছে"></label>`).join('');
+    document.querySelectorAll('.preset').forEach(b=>{if(b.dataset.target)b.classList.toggle('selected',Number(b.dataset.target)===data.target)});
+    document.querySelectorAll('.zikr-choice').forEach(b=>b.classList.toggle('selected',b.dataset.zikr===data.zikr));
+  }
+  $('countBtn').addEventListener('click',()=>{data.count++;save();render();if(data.count===data.target)toast('আলহামদুলিল্লাহ! লক্ষ্য পূর্ণ হয়েছে।');if(navigator.vibrate)navigator.vibrate(20)});
+  $('minusBtn').addEventListener('click',()=>{data.count=Math.max(0,data.count-1);save();render()});
+  $('resetBtn').addEventListener('click',()=>{data.count=0;save();render();toast('কাউন্টার রিসেট হয়েছে')});
+  document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>{data.target=Number(b.dataset.target);save();render()}));
+  document.querySelectorAll('.zikr-choice').forEach(b=>b.addEventListener('click',()=>{data.zikr=b.dataset.zikr;data.count=0;save();render()}));
+  $('prayerList').addEventListener('change',e=>{const n=e.target.dataset.prayer;if(n){data.prayers[n]=e.target.checked;save();render();}});
+  document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(b.dataset.screen+'Screen').classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}));
+
+  const quiz = [
+    {q:'খাবার শুরু করার আগে কী বলি?',a:['বিসমিল্লাহ','আলহামদুলিল্লাহ','সুবহানাল্লাহ'],correct:0,why:'খাবার শুরু করার আগে বিসমিল্লাহ বলি।'},
+    {q:'কেউ সালাম দিলে কী করি?',a:['চুপ থাকি','সালামের উত্তর দিই','দৌড়ে চলে যাই'],correct:1,why:'সালামের সুন্দর উত্তর দেওয়া ইসলামের আদব।'},
+    {q:'সত্য কথা বলা কেমন কাজ?',a:['ভালো কাজ','খারাপ কাজ','মজার নয়'],correct:0,why:'সত্য কথা বলা খুব সুন্দর গুণ।'},
+    {q:'কিছু ভালো লাগলে কার শুকরিয়া আদায় করি?',a:['শুধু নিজের','আল্লাহর','কাউকে নয়'],correct:1,why:'সব নিয়ামতের জন্য আল্লাহর শুকরিয়া আদায় করি।'},
+    {q:'মা-বাবার সঙ্গে কেমন ব্যবহার করব?',a:['রাগ করে','অবহেলা করে','সম্মান ও ভালোবাসা দিয়ে'],correct:2,why:'মা-বাবার সঙ্গে সুন্দর ও সম্মানজনক ব্যবহার করি।'}
+  ];
+  let quizIndex=0, answered=false;
+  function showQuiz(){
+    const q=quiz[quizIndex];answered=false;
+    $('quizQuestion').textContent=q.q;
+    $('quizFeedback').textContent='সঠিক উত্তর বেছে নাও!';
+    $('quizOptions').innerHTML=q.a.map((a,i)=>`<button type="button" class="preset" data-answer="${i}" style="padding:13px;border:1px solid var(--line);border-radius:14px;text-align:left;background:#f7fbff;color:var(--ink);font-size:14px">${['ক','খ','গ'][i]}. ${a}</button>`).join('');
+    $('quizOptions').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      if(answered)return;answered=true;
+      const correct=Number(b.dataset.answer)===q.correct;
+      if(correct){data.quizScore++;save();$('quizFeedback').textContent='🎉 খুব ভালো! '+q.why;}
+      else $('quizFeedback').textContent='চেষ্টা করার জন্য ধন্যবাদ! সঠিক উত্তর: '+q.a[q.correct]+'। '+q.why;
+      $('homePrayers').textContent=bn(data.quizScore);
+      $('quizOptions').querySelectorAll('button').forEach(x=>{x.disabled=true;x.style.opacity='.72';});
+    }));
+  }
+  $('nextQuiz').addEventListener('click',()=>{quizIndex=(quizIndex+1)%quiz.length;showQuiz();});
+  showQuiz();
+
+  save();render();
+})();
+</script>
+</body>
+</html>
